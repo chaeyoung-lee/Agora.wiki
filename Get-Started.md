@@ -48,7 +48,7 @@ It's easier to work inside the Docker container using `tmux` so that you don't a
 - `docker rm [id]`: remove container
 
 ```shell
-$ apt-get -y install -y ncurse-term
+$ apt-get -y install -y ncurses-term
 $ wget https://registrationcenter-download.intel.com/akdlm/irc_nas/18236/l_BaseKit_p_2021.4.0.3422.sh
 $ sudo bash l_BaseKit_p_2021.4.0.3422.sh
 ```
