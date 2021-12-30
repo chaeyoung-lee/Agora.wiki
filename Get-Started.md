@@ -1,0 +1,62 @@
+# Get Started
+
+## Native
+
+### Setup
+
+On `ecl-comp-data` server, most libraries needed to run Agora are already installed in `/opt` (do not modify). At first-time setup, you'll need to run a few setup scripts to load these libraries.
+
+```shell
+$ ./config_ci.sh  # setup ci
+$ ./scripts/ubuntu.sh  # install linux packages
+$ source /opt/intel/oneapi/setvars.sh  # Source Intel OneAPI Toolkits
+```
+
+### Build Agora
+
+As described in `README.md`, build Agora by running
+
+```shell
+$ cd Agora
+$ mkdir build
+$ cd build
+$ cmake ..
+$ make -j
+```
+
+Test if everything is setup correctly. You must pass all tests.
+
+```shell
+$ ./test/test_agora/test_agora.sh 10 out
+```
+
+## Docker
+
+Run Agora on Docker. Use `Dockerfile` to build the Docker image and run a container.
+
+```shell
+$ cd Agora/docker
+$ docker build -t [tag name] .   # [tag name] e.g. agora
+$ docker run -it --name [container name]  --shm-size 16G --publish \6666:\6666  --volume /path/to/Agora:/Agora agora:latest
+```
+
+It's easier to work inside the Docker container using `tmux` so that you don't accidently exit from the container. You can detach the Docker container using `ctrl+p, ctrl+q`. Some useful Docker commands are
+
+- `docker ps`: lists all running containers
+- `docker images`: lists all built images
+- `docker rmi [id]`: remove image
+- `docker rm [id]`: remove container
+
+```shell
+$ apt-get -y install -y ncurse-term
+$ wget https://registrationcenter-download.intel.com/akdlm/irc_nas/18236/l_BaseKit_p_2021.4.0.3422.sh
+$ sudo bash l_BaseKit_p_2021.4.0.3422.sh
+```
+
+Install the Intel oneAPI toolkits including the Math Kernel Library (MKL) by running the GUI. After the installation is complete, set the environment variables by running
+
+```shell
+$ source /opt/intel/oneapi/setvars.sh --force
+```
+
+No need to re-run this at later logins, since this line is included in the `~/.bashrc` through `Dockerfile`.
