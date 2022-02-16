@@ -60,3 +60,16 @@ $ source /opt/intel/oneapi/setvars.sh --force
 ```
 
 No need to re-run this at later logins, since this line is included in the `~/.bashrc` through `Dockerfile`.
+
+### (Optional) GCC Error
+
+If you encounter an error such as
+```bash
+./build/agora: /usr/lib/x86_64-linux-gnu/libstdc++.so.6: version `GLIBCXX_3.4.26' not found (required by ./build/agora)
+```
+installing the `gcc-9` and `libstdc++6` might help.
+```bash
+$ apt-get -y install -y software-properties-common
+$ add-apt-repository ppa:ubuntu-toolchain-r/test
+$ apt -y update && apt-get -y install -y -y gcc-9 libstdc++6
+```
