@@ -61,7 +61,9 @@ $ source /opt/intel/oneapi/setvars.sh --force
 
 No need to re-run this at later logins, since this line is included in the `~/.bashrc` through `Dockerfile`.
 
-### (Optional) GCC Error
+## Build Error
+
+### GCC Error
 
 If you encounter an error such as
 ```bash
@@ -73,3 +75,14 @@ $ apt-get -y install -y software-properties-common
 $ add-apt-repository ppa:ubuntu-toolchain-r/test
 $ apt -y update && apt-get -y install -y -y gcc-9 libstdc++6
 ```
+
+### ICC Error
+
+```bash
+In file included from /Agora/src/common/modulation.cc:1:
+/Agora/src/common/modulation.h:10:10: fatal error: common_typedef_sdk.h: No such file or directory
+   10 | #include "common_typedef_sdk.h"
+```
+
+error occurs when the Intel C++ compiler `icc` is not installed. `icc` can be installed as part of Intel oneAPI HPC Toolkit from [here](https://www.intel.com/content/www/us/en/develop/documentation/installation-guide-for-intel-oneapi-toolkits-linux/top/installation/install-using-package-managers/apt.html).
+
