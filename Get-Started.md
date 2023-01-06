@@ -1,8 +1,6 @@
-# Get Started
+# Building Agora
 
 ## Native
-
-### Setup
 
 On `ecl-comp-data` server, most libraries needed to run Agora are already installed in `/opt` (do not modify). At first-time setup, you'll need to run a few setup scripts to load these libraries.
 
@@ -11,8 +9,6 @@ $ ./config_ci.sh  # setup ci
 $ ./scripts/ubuntu.sh  # install linux packages
 $ source /opt/intel/oneapi/setvars.sh  # Source Intel OneAPI Toolkits
 ```
-
-### Build Agora
 
 As described in `README.md`, build Agora by running
 
@@ -61,7 +57,7 @@ $ source /opt/intel/oneapi/setvars.sh --force
 
 No need to re-run this at later logins, since this line is included in the `~/.bashrc` through `Dockerfile`.
 
-## Build Error
+## Troubleshooting
 
 ### GCC Error
 
@@ -84,5 +80,47 @@ In file included from /Agora/src/common/modulation.cc:1:
    10 | #include "common_typedef_sdk.h"
 ```
 
-error occurs when the Intel C++ compiler `icc` is not installed. `icc` can be installed as part of Intel oneAPI HPC Toolkit from [here](https://www.intel.com/content/www/us/en/develop/documentation/installation-guide-for-intel-oneapi-toolkits-linux/top/installation/install-using-package-managers/apt.html).
+error occurs when the Intel C++ compiler `icc` is not installed. `icc` can be installed as part of Intel oneAPI HPC Toolkit from [here](https://www.intel.com/content/www/us/en/develop/documentation/installation-guide-for-intel-oneapi-toolkits-linux/top/installation/install-using-package-managers/apt.html) or as following.
 
+Download
+
+```bash
+$ wget -O- https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB | gpg --dearmor | sudo tee /usr/share/keyrings/oneapi-archive-keyring.gpg > /dev/null
+$ echo "deb [signed-by=/usr/share/keyrings/oneapi-archive-keyring.gpg] https://apt.repos.intel.com/oneapi all main" | sudo tee /etc/apt/sources.list.d/oneAPI.list
+$ sudo apt-get update
+$ sudo apt install -y intel-hpckit
+```
+
+Configure
+
+```bash
+$ echo "source /opt/intel/oneapi/setvars.sh" >> ~/.bashrc
+```
+
+### FlexRAN
+
+Download [Intel FlexRAN's FEC SDK](https://www.intel.com/content/www/us/en/developer/articles/technical/flexran-lte-and-5g-nr-fec-software-development-kit-modules.html) for LDPC encoding and decoding. (WARNING: for ICC >= 19.04, a special version of FlexRAN patch should be used - contact Agora developers for a copy).
+
+Build
+
+```bash
+$ sudo chmod -R a+rwX FlexRAN-FEC-SDK-19-04/ # Allow all users read-write access 
+$ cd /opt/FlexRAN-FEC-SDK-19-04/sdk/ 
+$ sed -i '/add_compile_options("-Wall")/a \ \ add_compile_options("-ffreestanding")' cmake/intel-compile-options.cmake 
+$ ./create-makefiles-linux.sh 
+$ WIRELESS_SDK_TARGET_ISA="avx512" # or "avx2"
+$ export WIRELESS_SDK_TARGET_ISA
+$ cd build-avx512-icc # or build-avx2-icc 
+ $ make -j
+```
+
+### GNU
+
+For `avx512` compilation, you need GCC > 9.2.
+
+```bash
+$ sudo apt install software-properties-common
+$ sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+$ sudo apt update
+$ sudo apt install gcc-9 g++-9 libstdc++6
+```
